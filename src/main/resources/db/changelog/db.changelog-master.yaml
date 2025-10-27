@@ -1,0 +1,63 @@
+databaseChangeLog:
+    - changeSet:
+        id: 1
+        author: assistant
+        changes:
+          - createTable:
+              tableName: users
+              columns:
+                - column:
+                    name: id
+                    type: bigserial
+                    constraints:
+                      primaryKey: true
+                - column:
+                    name: username
+                    type: varchar(255)
+                    constraints:
+                      nullable: false
+                      unique: true
+                - column:
+                    name: password
+                    type: varchar(255)
+                - column:
+                    name: role
+                    type: varchar(50)
+
+    - changeSet:
+        id: 2
+        author: assistant
+        changes:
+          - createTable:
+              tableName: cards
+              columns:
+                - column:
+                    name: id
+                    type: bigserial
+                    constraints:
+                      primaryKey: true
+                - column:
+                    name: card_number_enc
+                    type: text
+                - column:
+                    name: owner
+                    type: varchar(255)
+                - column:
+                    name: expiry
+                    type: date
+                - column:
+                    name: status
+                    type: varchar(50)
+                - column:
+                    name: balance
+                    type: bigint
+                - column:
+                    name: user_id
+                    type: bigint
+          - addForeignKeyConstraint:
+              baseTableName: cards
+              baseColumnNames: user_id
+              referencedTableName: users
+              referencedColumnNames: id
+              constraintName: fk_cards_user
+  
